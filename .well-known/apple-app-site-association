@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7N86599UQZ.com.parsakarami.game.IndigoSudoku"],
+        "components": [
+          { "/": "/join/*", "comment": "Indigo Sudoku game invites open the app's waiting room" }
+        ]
+      }
+    ]
+  }
+}

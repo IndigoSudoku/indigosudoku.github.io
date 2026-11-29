@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  GitHub Pages serves this page for any address it has no file for, including /join/ABC234.
+  With the app installed, iOS opens the app before this page ever loads. Without it, this page shows
+  the game code and a button that tries the app's own link.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join an Indigo Sudoku game</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #4b45c6; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: -apple-system, system-ui, sans-serif; text-align: center;
+      background: Canvas; color: CanvasText;
+    }
+    main { padding: 32px; max-width: 360px; }
+    h1 { font-family: ui-serif, Georgia, serif; font-size: 28px; margin: 0 0 8px; }
+    p { color: GrayText; margin: 0 0 24px; line-height: 1.4; }
+    .code {
+      font: 700 40px ui-monospace, Menlo, monospace; letter-spacing: 6px;
+      margin: 0 0 28px;
+    }
+    a.button {
+      display: block; padding: 14px; border-radius: 14px; text-decoration: none;
+      background: var(--accent); color: white; font-weight: 600; margin-bottom: 12px;
+    }
+    a.secondary { background: none; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Join the game</h1>
+    <p id="intro">You've been invited to an Indigo Sudoku game.</p>
+    <div class="code" id="code"></div>
+    <a class="button" id="open">Open in Indigo Sudoku</a>
+    <!-- Replace the address below with the App Store link once the app is published. -->
+    <a class="button secondary" href="https://apps.apple.com/search?term=Indigo%20Sudoku">Get the app</a>
+    <p>Or open Online Multiplayer in the app and enter the code.</p>
+  </main>
+  <script>
+    const match = location.pathname.match(/^\/join\/([A-Za-z0-9]{6})\/?$/);
+    if (match) {
+      const code = match[1].toUpperCase();
+      document.getElementById("code").textContent = code;
+      document.getElementById("open").href = "indigosudoku://join/" + code;
+    } else {
+      document.getElementById("intro").textContent = "This page couldn't be found.";
+      document.getElementById("open").style.display = "none";
+    }
+  </script>
+</body>
+</html>
